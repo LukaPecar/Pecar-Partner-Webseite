@@ -213,6 +213,58 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)} .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn,.firm,.clink,.menu a::after,.node .disc{transition:none}}
+/* Leistungsübersicht */
+#themen{scroll-margin-top:84px}
+.topic-layout{
+  display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:clamp(2rem,6vw,5rem);
+  align-items:start;
+}
+.topic-portrait{
+  position:sticky;
+  top:5.5rem;
+  overflow:hidden;
+  padding:clamp(1.6rem,3.6vw,3rem) 1.5rem 0;
+  background:var(--sage);
+  border-radius:var(--r-lg);
+}
+.topic-portrait h2{font-size:clamp(2.2rem,3.5vw,3rem);text-align:center}
+.topic-portrait img{width:80%;height:18rem;margin:1.5rem auto 0;object-fit:contain;object-position:bottom}
+.topics article{position:relative;padding:0 0 1.85rem 3.5rem}
+.topics article:last-child{padding-bottom:0}
+.topics article:not(:last-child)::before{
+  content:"";
+  position:absolute;
+  left:1.18rem;
+  top:2.5rem;
+  bottom:.15rem;
+  border-left:2px dotted #a7bcb5;
+}
+.topic-icon{
+  position:absolute;
+  top:0;
+  left:0;
+  display:grid;
+  place-items:center;
+  width:2.45rem;
+  height:2.45rem;
+  border-radius:50%;
+  border:1px solid #b9d2d5;
+  background:var(--ice);
+  color:var(--petrol);
+}
+.topics article:nth-child(n+3) .topic-icon{background:var(--sage);border-color:#bed1c1;color:var(--green)}
+.topic-icon svg{width:1.25rem;height:1.25rem}
+.topics h3{padding-top:.25rem}
+.topics p{margin-top:.65rem;font-size:1rem;color:var(--text)}
+@media(max-width:680px){
+  .topic-layout{grid-template-columns:minmax(0,1fr);gap:1.7rem}
+  .topic-portrait{position:static;display:flex;align-items:center;gap:.6rem;padding:1rem 1rem 0}
+  .topic-portrait h2{font-size:clamp(1.7rem,5vw,2rem);text-align:left;overflow-wrap:anywhere}
+  .topic-portrait img{width:30%;height:9rem;margin:0}
+  .topics article{padding-left:3.1rem}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -269,6 +321,7 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
       <svg class="x" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
     </button>
     <nav class="menu" id="menu" aria-label="Hauptnavigation">
+      <a href="#themen">Themen</a>
       <a href="#ueber-mich">Über mich</a>
       <a href="#unternehmen">Unternehmen</a>
       <a href="#hunzicare">Zusammenarbeit</a>
@@ -305,6 +358,43 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
       <article class="step rv d1"><span class="no">2</span><h3>Entscheiden</h3><p>Ich lege den Weg fest und übernehme die Verantwortung dafür. Meine Partner sind von Anfang an mit im Boot, wo ihr Fachwissen die Lösung stärker macht.</p></article>
       <article class="step rv d2"><span class="no">3</span><h3>Umsetzen</h3><p>Ich setze die Lösung selbst um, Hand in Hand mit meinen Partnern, bis sie im Betrieb konkret genutzt wird.</p></article>
       <article class="step rv d3"><span class="no">4</span><h3>Begleiten</h3><p>Ich bleibe Ansprechpartner und entwickle die Lösung weiter, wenn sich Anforderungen verändern.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band-cream" id="themen" aria-labelledby="themen-title">
+  <div class="wrap topic-layout">
+    <div class="topic-portrait">
+      <h2 id="themen-title">Wobei kann ich dich unterstützen?</h2>
+      <img src="luka-cutout.webp" alt="Luka Pecar" loading="lazy" decoding="async">
+    </div>
+    <div class="topics">
+      <article><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20m-12 4-2 2 2 2m4-4 2 2-2 2"/></svg></span><h3>Individuelle Software für deinen Betrieb</h3>
+        <p>Mit Sajinth &amp; Partner entwickle ich Software für die Abläufe in deinem Betrieb. Wir prüfen, wo wir auf bestehenden Lösungen aufbauen können und was wir für dich entwickeln müssen. Ich begleite dich bis zur Einführung und darüber hinaus.</p></article>
+      <article><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h14v10H9l-4 3v-3H3zM10 17h6l4 3v-3h2V8h-2"/></svg></span><h3>Vertrieb und Kundenbetreuung</h3>
+        <p>Du möchtest neue Kunden gewinnen oder bestehende Kunden besser betreuen? Wir schauen gemeinsam an, wo es im Vertrieb hakt. Ich unterstütze dich bei der Umsetzung.</p></article>
+      <article><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10-3 9h20l-3-9zm-.8 5h15.6M10 10l-1 9m5-9 1 9M9 7a3 3 0 0 1 6 0M12 1v1M5 4l1 1m13-1-1 1"/></svg></span><h3>Solarprojekte und Photovoltaikmodule</h3>
+        <p>Über pv innovation begleite ich Solarprojekte und biete Photovoltaikmodule an.</p></article>
+      <article><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 11 10-8 10 8M5 9v12h14V9m-10 12v-7h6v7"/></svg></span><h3>Immobilien off-market kaufen oder verkaufen</h3>
+        <p>Ich vermittle Immobilien ausschliesslich off-market. Über mein Netzwerk suche ich für dein Objekt passende Käufer oder für deinen Suchauftrag passende Eigentümer. Du sprichst direkt mit mir.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band-sage" id="hunzicare" aria-labelledby="case-title">
+  <div class="wrap">
+    <div class="head rv"><h2 id="case-title">Individuelle Software für den Reinigungsbetrieb HunziCare</h2></div>
+    <div class="case">
+      <div class="video-card rv">
+        <video controls preload="none" poster="gregory.jpg" playsinline aria-label="Gregory Hunziker über die Zusammenarbeit mit Luka Pecar">
+          <source src="https://reinig.ch/testimonial-hunziker.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.
+        </video>
+      </div>
+      <div class="case-text rv d1">
+        <p>Gregory Hunziker hat Luka über LinkedIn kontaktiert. Daraus entstand die Zusammenarbeit an einer Lösung für den Alltag seines Reinigungsbetriebs.</p>
+        <p>Luka trug die Verantwortung vom ersten Gespräch über die Umsetzung mit dem Team bis zur laufenden Betreuung. Die Lösung wird heute bei HunziCare im täglichen Betrieb eingesetzt.</p>
+        <p class="note">Umsetzung gemeinsam mit dem Team von <a href="https://sajinth-partner.ch/" target="_blank" rel="noopener">Sajinth &amp; Partner</a>.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -359,23 +449,6 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
 </section>
 
 
-<section class="band-sage" id="hunzicare" aria-labelledby="case-title">
-  <div class="wrap">
-    <div class="head rv"><h2 id="case-title">Verantwortung zeigt sich im Alltag.</h2></div>
-    <div class="case">
-      <div class="video-card rv">
-        <video controls preload="none" poster="gregory.jpg" playsinline aria-label="Gregory Hunziker über die Zusammenarbeit mit Luka Pecar">
-          <source src="https://reinig.ch/testimonial-hunziker.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.
-        </video>
-      </div>
-      <div class="case-text rv d1">
-        <p>Gregory Hunziker hat Luka über LinkedIn kontaktiert. Daraus entstand die Zusammenarbeit an einer Lösung für den Alltag seines Reinigungsbetriebs.</p>
-        <p>Luka trug die Verantwortung vom ersten Gespräch über die Umsetzung mit dem Team bis zur laufenden Betreuung. Die Lösung wird heute bei HunziCare im täglichen Betrieb eingesetzt.</p>
-        <p class="note">Umsetzung gemeinsam mit dem Team von <a href="https://sajinth-partner.ch/" target="_blank" rel="noopener">Sajinth &amp; Partner</a>.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="band-cream" id="akig" aria-labelledby="akig-title">
   <div class="wrap akig">
@@ -398,7 +471,7 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
     <figure class="contact-photo rv"><img src="luka.jpg" alt="Luka Pecar" width="800" height="800" loading="lazy"></figure>
     <div class="rv d1">
       <h2 id="contact-title">Was beschäftigt dich?</h2>
-      <p class="lead" style="margin-top:1rem">Schilder mir dein Anliegen. Ich kläre mit dir, ob und wie ich dich unterstützen kann.</p>
+      <p class="lead" style="margin-top:1rem">Ruf mich an oder schreib mir kurz, worum es geht.</p>
       <div class="clinks">
         <a class="clink" href="mailto:luka@pe-pa.ch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2"/></svg></span><span>luka@pe-pa.ch</span></a>
         <a class="clink" href="tel:+41796190687"><span class="ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span>+41 79 619 06 87</span></a>
