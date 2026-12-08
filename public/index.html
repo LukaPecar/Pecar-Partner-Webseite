@@ -217,20 +217,28 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
 #themen{scroll-margin-top:84px}
 .topic-layout{
   display:grid;
-  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
-  gap:clamp(2rem,6vw,5rem);
+  grid-template-columns:minmax(0,1fr);
   align-items:start;
+  gap:1.7rem;
 }
 .topic-portrait{
-  position:sticky;
-  top:5.5rem;
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  padding:1rem 1rem 0;
   overflow:hidden;
-  padding:clamp(1.6rem,3.6vw,3rem) 1.5rem 0;
   background:var(--sage);
   border-radius:var(--r-lg);
 }
-.topic-portrait h2{font-size:clamp(2.2rem,3.5vw,3rem);text-align:center}
-.topic-portrait img{width:80%;height:18rem;margin:1.5rem auto 0;object-fit:contain;object-position:bottom}
+.topic-portrait h2{font-size:clamp(1.7rem,5vw,2rem);text-align:left;overflow-wrap:anywhere}
+.topic-portrait img{flex:none;width:30%;height:9rem;object-fit:cover;object-position:center 20%;border-radius:.75rem .75rem 0 0}
+@media(min-width:681px){
+  .wrap.topic-layout{max-width:calc(48rem + 2 * var(--gutter));gap:2.5rem}
+  .topic-portrait{justify-content:space-between;gap:2rem;padding:0 0 1.35rem;background:transparent;border-radius:0;border-bottom:1px solid var(--line)}
+  .topic-portrait h2{max-width:18ch;font-size:clamp(2.2rem,3.8vw,3.1rem);overflow-wrap:normal}
+  .topic-portrait img{flex:none;width:clamp(6rem,9vw,7.5rem);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;background:var(--sage)}
+  .topics p{max-width:66ch}
+}
 .topics article{position:relative;padding:0 0 1.85rem 3.5rem}
 .topics article:last-child{padding-bottom:0}
 .topics article:not(:last-child)::before{
@@ -259,10 +267,6 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
 .topics h3{padding-top:.25rem}
 .topics p{margin-top:.65rem;font-size:1rem;color:var(--text)}
 @media(max-width:680px){
-  .topic-layout{grid-template-columns:minmax(0,1fr);gap:1.7rem}
-  .topic-portrait{position:static;display:flex;align-items:center;gap:.6rem;padding:1rem 1rem 0}
-  .topic-portrait h2{font-size:clamp(1.7rem,5vw,2rem);text-align:left;overflow-wrap:anywhere}
-  .topic-portrait img{width:30%;height:9rem;margin:0}
   .topics article{padding-left:3.1rem}
 }
 </style>
@@ -366,7 +370,7 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
   <div class="wrap topic-layout">
     <div class="topic-portrait">
       <h2 id="themen-title">Wobei kann ich dich unterstützen?</h2>
-      <img src="luka-cutout.webp" alt="Luka Pecar" loading="lazy" decoding="async">
+      <img src="luka-pecar.png" alt="Luka Pecar" width="800" height="1000" loading="lazy" decoding="async">
     </div>
     <div class="topics">
       <article><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20m-12 4-2 2 2 2m4-4 2 2-2 2"/></svg></span><h3>Individuelle Software für deinen Betrieb</h3>
