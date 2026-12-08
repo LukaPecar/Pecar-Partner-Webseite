@@ -234,9 +234,9 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
 .topic-portrait img{flex:none;width:30%;height:9rem;object-fit:cover;object-position:center 20%;border-radius:.75rem .75rem 0 0}
 @media(min-width:681px){
   .wrap.topic-layout{max-width:calc(48rem + 2 * var(--gutter));gap:2.5rem}
-  .topic-portrait{justify-content:space-between;gap:2rem;padding:0 0 1.35rem;background:transparent;border-radius:0;border-bottom:1px solid var(--line)}
+  .topic-portrait{justify-content:flex-start;gap:clamp(1rem,3vw,2rem);padding:0 0 1.35rem;background:transparent;border-radius:0;border-bottom:1px solid var(--line)}
   .topic-portrait h2{max-width:18ch;font-size:clamp(2.2rem,3.8vw,3.1rem);overflow-wrap:normal}
-  .topic-portrait img{flex:none;width:clamp(6rem,9vw,7.5rem);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;background:var(--sage)}
+  .topic-portrait img{flex:none;width:clamp(5rem,8vw,6.5rem);height:auto;object-fit:contain;border-radius:0}
   .topics p{max-width:66ch}
 }
 .topics article{position:relative;padding:0 0 1.85rem 3.5rem}
@@ -370,7 +370,7 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
   <div class="wrap topic-layout">
     <div class="topic-portrait">
       <h2 id="themen-title">Wobei kann ich dich unterstützen?</h2>
-      <img src="luka-pecar.png" alt="Luka Pecar" width="800" height="1000" loading="lazy" decoding="async">
+      <img src="luka-cutout.webp" alt="Luka Pecar" width="720" height="700" loading="lazy" decoding="async">
     </div>
     <div class="topics">
       <article><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20m-12 4-2 2 2 2m4-4 2 2-2 2"/></svg></span><h3>Individuelle Software für deinen Betrieb</h3>
@@ -410,7 +410,7 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
       <figure class="f1"><img src="luka-werkstatt.jpg" alt="Luka Pecar beim Schweissen in der Werkstatt" width="1000" height="1000" loading="lazy"></figure>
       <figure class="f2"><img src="luka-baustelle.jpg" alt="Luka Pecar mit Helm auf der Baustelle" width="900" height="1125" loading="lazy"></figure>
       <figure class="f3"><img src="luka-creaitor.jpg" alt="Luka Pecar am Messestand eines KI-Start-ups" width="800" height="1000" loading="lazy"></figure>
-      <figure class="f4"><img src="luka-nahbar.jpg" alt="Luka Pecar, lachend" width="1000" height="1000" loading="lazy"></figure>
+      <figure class="f4"><img src="luka-pecar.png" alt="Luka Pecar" width="800" height="1000" loading="lazy"></figure>
     </div>
     <div class="about-text rv d1">
       <ol class="stations">
@@ -472,7 +472,7 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
 
 <section class="band-petrol" id="kontakt" aria-labelledby="contact-title">
   <div class="wrap contact">
-    <figure class="contact-photo rv"><img src="luka.jpg" alt="Luka Pecar" width="800" height="800" loading="lazy"></figure>
+    <figure class="contact-photo rv"><img src="luka-pecar.png" alt="Luka Pecar" width="800" height="1000" loading="lazy"></figure>
     <div class="rv d1">
       <h2 id="contact-title">Was beschäftigt dich?</h2>
       <p class="lead" style="margin-top:1rem">Ruf mich an oder schreib mir kurz, worum es geht.</p>
