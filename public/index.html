@@ -233,10 +233,10 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
 .topic-portrait h2{font-size:clamp(1.7rem,5vw,2rem);text-align:left;overflow-wrap:anywhere}
 .topic-portrait img{flex:none;width:30%;height:9rem;object-fit:cover;object-position:center 20%;border-radius:.75rem .75rem 0 0}
 @media(min-width:681px){
-  .wrap.topic-layout{max-width:calc(48rem + 2 * var(--gutter));gap:2.5rem}
-  .topic-portrait{justify-content:flex-start;gap:clamp(1rem,3vw,2rem);padding:0 0 1.35rem;background:transparent;border-radius:0;border-bottom:1px solid var(--line)}
-  .topic-portrait h2{max-width:18ch;font-size:clamp(2.2rem,3.8vw,3.1rem);overflow-wrap:normal}
-  .topic-portrait img{flex:none;width:clamp(5rem,8vw,6.5rem);height:auto;object-fit:contain;border-radius:0}
+  .wrap.topic-layout{gap:clamp(2rem,3.4vw,3rem)}
+  .topic-portrait{gap:1.25rem;padding:0;background:transparent;border-radius:0}
+  .topic-portrait h2{font-size:clamp(2rem,3.2vw,2.8rem);overflow-wrap:normal}
+  .topic-portrait img{flex:none;width:clamp(4.25rem,6vw,5.5rem);height:auto;object-fit:contain;border-radius:0}
   .topics p{max-width:66ch}
 }
 .topics article{position:relative;padding:0 0 1.85rem 3.5rem}
@@ -268,6 +268,23 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
 .topics p{margin-top:.65rem;font-size:1rem;color:var(--text)}
 @media(max-width:680px){
   .topics article{padding-left:3.1rem}
+}
+
+.topic-compact{display:none}
+@media(min-width:681px){
+  .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.75rem,5vw,4.5rem);row-gap:2rem;align-items:start}
+  .topics article,.topics article:last-child{padding:1.25rem 0 0;border-top:1px solid var(--line)}
+  .topics article:not(:last-child)::before{content:none}
+  .topics .topic-icon{position:static;float:left;margin:0 .85rem .25rem 0;width:2.2rem;height:2.2rem}
+  .topics h3{min-height:2.2rem;display:flex;align-items:center;padding:0;line-height:1.24;font-size:clamp(1.15rem,1.65vw,1.45rem);text-wrap:initial}
+  .topics p{clear:both;max-width:49ch;margin-top:.7rem;line-height:1.55}
+  .topic-full{display:none}
+  .topic-compact{display:block}
+  .topics details{margin-top:.55rem}
+  .topics summary{width:fit-content;color:var(--petrol);cursor:pointer;font-size:.92rem;font-weight:700;padding:.3rem 0}
+  .topics summary::marker{color:var(--green)}
+  .topics summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+  .topics details p{margin:.25rem 0 0;padding-left:1rem;border-left:2px solid var(--line)}
 }
 </style>
 <script type="application/ld+json">
@@ -374,13 +391,25 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
     </div>
     <div class="topics">
       <article><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20m-12 4-2 2 2 2m4-4 2 2-2 2"/></svg></span><h3>Individuelle Software für deinen Betrieb</h3>
-        <p>Mit Sajinth &amp; Partner entwickle ich Software für die Abläufe in deinem Betrieb. Wir prüfen, wo wir auf bestehenden Lösungen aufbauen können und was wir für dich entwickeln müssen. Ich begleite dich bis zur Einführung und darüber hinaus.</p></article>
+        <p class="topic-full">Mit Sajinth &amp; Partner entwickle ich Software für die Abläufe in deinem Betrieb. Wir prüfen, wo wir auf bestehenden Lösungen aufbauen können und was wir für dich entwickeln müssen. Ich begleite dich bis zur Einführung und darüber hinaus.</p>
+        <div class="topic-compact">
+          <p>Mit Sajinth &amp; Partner entwickle ich Software für die Abläufe in deinem Betrieb.</p>
+          <details><summary>Entwicklung und Einführung</summary><p>Wir prüfen, wo wir auf bestehenden Lösungen aufbauen können und was wir für dich entwickeln müssen. Ich begleite dich bis zur Einführung und darüber hinaus.</p></details>
+        </div></article>
       <article><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h14v10H9l-4 3v-3H3zM10 17h6l4 3v-3h2V8h-2"/></svg></span><h3>Vertrieb und Kundenbetreuung</h3>
-        <p>Du möchtest neue Kunden gewinnen oder bestehende Kunden besser betreuen? Wir schauen gemeinsam an, wo es im Vertrieb hakt. Ich unterstütze dich bei der Umsetzung.</p></article>
+        <p class="topic-full">Du möchtest neue Kunden gewinnen oder bestehende Kunden besser betreuen? Wir schauen gemeinsam an, wo es im Vertrieb hakt. Ich unterstütze dich bei der Umsetzung.</p>
+        <div class="topic-compact">
+          <p>Ich unterstütze dich dabei, neue Kunden zu gewinnen und bestehende Kunden zu betreuen.</p>
+          <details><summary>Zusammenarbeit im Vertrieb</summary><p>Wir schauen gemeinsam an, wo es im Vertrieb hakt. Ich unterstütze dich bei der Umsetzung.</p></details>
+        </div></article>
       <article><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10-3 9h20l-3-9zm-.8 5h15.6M10 10l-1 9m5-9 1 9M9 7a3 3 0 0 1 6 0M12 1v1M5 4l1 1m13-1-1 1"/></svg></span><h3>Solarprojekte und Photovoltaikmodule</h3>
         <p>Über pv innovation begleite ich Solarprojekte und biete Photovoltaikmodule an.</p></article>
       <article><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 11 10-8 10 8M5 9v12h14V9m-10 12v-7h6v7"/></svg></span><h3>Immobilien off-market kaufen oder verkaufen</h3>
-        <p>Ich vermittle Immobilien ausschliesslich off-market. Über mein Netzwerk suche ich für dein Objekt passende Käufer oder für deinen Suchauftrag passende Eigentümer. Du sprichst direkt mit mir.</p></article>
+        <p class="topic-full">Ich vermittle Immobilien ausschliesslich off-market. Über mein Netzwerk suche ich für dein Objekt passende Käufer oder für deinen Suchauftrag passende Eigentümer. Du sprichst direkt mit mir.</p>
+        <div class="topic-compact">
+          <p>Ich vermittle Immobilien über mein Netzwerk, ohne öffentliche Ausschreibung.</p>
+          <details><summary>Kauf und Verkauf</summary><p>Für dein Objekt suche ich passende Käufer, für deinen Suchauftrag passende Eigentümer. Du sprichst direkt mit mir.</p></details>
+        </div></article>
     </div>
   </div>
 </section>
