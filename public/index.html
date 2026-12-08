@@ -221,35 +221,11 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
   align-items:start;
   gap:1.7rem;
 }
-.topic-portrait{
-  display:flex;
-  align-items:center;
-  gap:.6rem;
-  padding:1rem 1rem 0;
-  overflow:hidden;
-  background:var(--sage);
-  border-radius:var(--r-lg);
-}
-.topic-portrait h2{font-size:clamp(1.7rem,5vw,2rem);text-align:left;overflow-wrap:anywhere}
-.topic-portrait img{flex:none;width:30%;height:9rem;object-fit:cover;object-position:center 20%;border-radius:.75rem .75rem 0 0}
-@media(min-width:681px){
-  .wrap.topic-layout{
-    grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
-    grid-template-areas:"title title" "offers portrait";
-    gap:clamp(1.75rem,3vw,2.5rem) clamp(2rem,5vw,4.5rem);
-  }
-  .topics{grid-area:offers}
-  .topic-portrait{display:contents}
-  .topic-portrait h2{grid-area:title;font-size:clamp(2rem,3.2vw,2.8rem);overflow-wrap:normal}
-  .topic-portrait img{
-    grid-area:portrait;
-    justify-self:center;
-    width:100%;
-    max-width:24rem;
-    height:auto;
-    object-fit:contain;
-    border-radius:0;
-  }
+#themen-title{font-size:clamp(1.7rem,3.2vw,2.8rem);overflow-wrap:break-word}
+@media(min-width:900px){
+  .topic-layout{gap:clamp(2rem,4vw,3.5rem)}
+  .topics article{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:clamp(2rem,5vw,4rem);align-items:start}
+  #themen .topics p{margin-top:.2rem;max-width:58ch}
 }
 .topics article{position:relative;padding:0 0 1.85rem 3.5rem}
 .topics article:last-child{padding-bottom:0}
@@ -380,10 +356,7 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
 
 <section class="band-cream" id="themen" aria-labelledby="themen-title">
   <div class="wrap topic-layout">
-    <div class="topic-portrait">
-      <h2 id="themen-title">Wobei kann ich dich unterstützen?</h2>
-      <img src="luka-cutout.webp" alt="Luka Pecar" width="720" height="700" loading="lazy" decoding="async">
-    </div>
+    <h2 id="themen-title">Wobei kann ich dich unterstützen?</h2>
     <div class="topics">
       <article><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20m-12 4-2 2 2 2m4-4 2 2-2 2"/></svg></span><h3>Individuelle Software für deinen Betrieb</h3>
         <p>Mit Sajinth &amp; Partner entwickle ich Software für die Abläufe in deinem Betrieb. Wir prüfen, wo wir auf bestehenden Lösungen aufbauen können und was wir für dich entwickeln müssen. Ich begleite dich bis zur Einführung und darüber hinaus.</p></article>
