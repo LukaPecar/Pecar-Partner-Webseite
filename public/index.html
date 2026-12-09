@@ -214,43 +214,75 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn,.firm,.clink,.menu a::after,.node .disc{transition:none}}
 /* Leistungsübersicht */
-#themen{scroll-margin-top:84px}
-.topic-layout{
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  align-items:start;
-  gap:1.7rem;
+#themen{
+  --map-paper:#f4f7f0;
+  --map-axis:#6e927f;
+  scroll-margin-top:84px;
+  padding-block:clamp(2.25rem,4vw,3.5rem);
+  background-color:var(--map-paper);
+  background-image:radial-gradient(circle,#cddcce 1px,transparent 1.2px);
+  background-size:29px 29px;
+  background-position:center;
 }
-#themen-title{font-size:clamp(1.7rem,3.2vw,2.8rem);overflow-wrap:break-word}
-.topics article{position:relative;padding:0 0 clamp(2rem,3.5vw,3rem) 3.5rem}
-.topics article:last-child{padding-bottom:0}
-.topics article:not(:last-child)::before{
-  content:"";
-  position:absolute;
-  left:1.18rem;
-  top:2.5rem;
-  bottom:.15rem;
-  border-left:2px dotted #a7bcb5;
-}
+.topic-layout{display:grid;gap:1.75rem}
+#themen-title{font-size:clamp(1.7rem,2.8vw,2.15rem);overflow-wrap:break-word}
+.topics{display:grid;gap:1.8rem}
+.topics article{min-width:0}
 .topic-icon{
-  position:absolute;
-  top:0;
-  left:0;
   display:grid;
   place-items:center;
-  width:2.45rem;
-  height:2.45rem;
-  border-radius:50%;
-  border:1px solid #b9d2d5;
-  background:var(--ice);
-  color:var(--petrol);
+  width:2.5rem;
+  height:2.5rem;
+  margin-bottom:.85rem;
+  border-radius:45%;
+  color:var(--white);
+  background:var(--petrol);
 }
-.topics article:nth-child(n+3) .topic-icon{background:var(--sage);border-color:#bed1c1;color:var(--green)}
-.topic-icon svg{width:1.25rem;height:1.25rem}
-.topics h3{padding-top:.25rem}
-.topics p{max-width:72ch;margin-top:.65rem;font-size:1rem;color:var(--text)}
-@media(max-width:680px){
-  .topics article{padding-left:3.1rem}
+.topics article:nth-child(n+3) .topic-icon{background:var(--green)}
+.topic-icon svg{width:1.4rem;height:1.4rem}
+.topics h3{font-size:clamp(1.2rem,2vw,1.5rem);text-wrap:initial}
+.topics p{max-width:48ch;margin-top:.55rem;line-height:1.55;font-size:clamp(1rem,1.45vw,1.125rem)}
+@media(min-width:800px){
+  .topic-layout{
+    position:relative;
+    isolation:isolate;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"software sales" "question question" "solar property";
+    gap:clamp(1.6rem,3vw,2.4rem) clamp(4rem,9vw,7.5rem);
+    padding-block:1.7rem;
+  }
+  .topic-layout::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:
+      linear-gradient(var(--map-axis),var(--map-axis)) center / 1px 100% no-repeat,
+      linear-gradient(var(--map-axis),var(--map-axis)) center 4px / 13px 1px no-repeat,
+      linear-gradient(var(--map-axis),var(--map-axis)) center calc(100% - 4px) / 13px 1px no-repeat;
+  }
+  .topics{display:contents}
+  .topics article:nth-child(1){grid-area:software}
+  .topics article:nth-child(2){grid-area:sales}
+  .topics article:nth-child(3){grid-area:solar}
+  .topics article:nth-child(4){grid-area:property}
+  #themen-title{
+    grid-area:question;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      linear-gradient(var(--map-axis),var(--map-axis)) center / 100% 1px no-repeat,
+      linear-gradient(var(--map-axis),var(--map-axis)) 4px center / 1px 13px no-repeat,
+      linear-gradient(var(--map-axis),var(--map-axis)) calc(100% - 4px) center / 1px 13px no-repeat;
+  }
+  #themen-title span{max-width:85%;padding:.45em .8em;background:var(--map-paper)}
+}
+@media(max-width:799px){
+  .topics article{position:relative;padding-left:3.1rem}
+  .topic-icon{position:absolute;top:0;left:0;width:2.3rem;height:2.3rem}
 }
 </style>
 <script type="application/ld+json">
@@ -351,7 +383,7 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
 
 <section class="band-cream" id="themen" aria-labelledby="themen-title">
   <div class="wrap topic-layout">
-    <h2 id="themen-title">Wobei kann ich dich unterstützen?</h2>
+    <h2 id="themen-title"><span>Wobei kann ich dich unterstützen?</span></h2>
     <div class="topics">
       <article><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20m-12 4-2 2 2 2m4-4 2 2-2 2"/></svg></span><h3>Individuelle Software für deinen Betrieb</h3>
         <p>Mit Sajinth &amp; Partner entwickle ich Software für die Abläufe in deinem Betrieb. Wir prüfen, wo wir auf bestehenden Lösungen aufbauen können und was wir für dich entwickeln müssen. Ich begleite dich bis zur Einführung und darüber hinaus.</p></article>
