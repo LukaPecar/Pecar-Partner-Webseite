@@ -74,9 +74,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offse
 .burger{display:none;width:46px;height:46px;border-radius:14px;background:var(--petrol);color:#fff;place-items:center}
 .burger svg{width:22px;height:22px} .burger .x{display:none}
 .header.open .burger .bars{display:none} .header.open .burger .x{display:block}
-@media (max-width:860px){
+@media (max-width:980px){
   .burger{display:grid}
-  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:.5rem var(--gutter) 1.25rem;display:none;box-shadow:0 30px 50px -30px rgba(8,47,58,.4)}
+  .menu{position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - 100%);overflow-y:auto;flex-direction:column;align-items:stretch;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:.5rem var(--gutter) 1.25rem;display:none;box-shadow:0 30px 50px -30px rgba(8,47,58,.4)}
   .header.open .menu{display:flex}
   .menu a{padding:1rem 0;font-size:1.15rem;border-bottom:1px solid var(--line)} .menu a::after{display:none}
   .menu .btn{margin-top:1rem;justify-content:center;border-bottom:0;padding:1rem}
@@ -209,7 +209,7 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
 .legal-wrap{max-width:760px} .legal-back{display:inline-flex;font-weight:800;color:var(--petrol);margin-bottom:1rem}
 .legal-body{color:var(--text);line-height:1.7} .legal-body p+p{margin-top:1rem} .legal-body strong{color:var(--petrol)}
 .legal-body a{color:var(--petrol);text-decoration:underline;text-underline-offset:2px}
-#ueber-mich,#unternehmen,#kontakt,#prinzip,#hunzicare,#akig,#impressum,#datenschutz{scroll-margin-top:84px}
+#top,#ueber-mich,#unternehmen,#kontakt,#prinzip,#hunzicare,#akig,#impressum,#datenschutz{scroll-margin-top:84px}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)} .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn,.firm,.clink,.menu a::after,.node .disc{transition:none}}
@@ -340,6 +340,7 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
       <svg class="x" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
     </button>
     <nav class="menu" id="menu" aria-label="Hauptnavigation">
+      <a href="#top">Start</a>
       <a href="#themen">Themen</a>
       <a href="#ueber-mich">Über mich</a>
       <a href="#unternehmen">Unternehmen</a>
@@ -349,8 +350,8 @@ footer{background:#061F27;color:rgba(245,242,236,.7);padding:1.6rem var(--gutter
   </div>
 </header>
 
-<main id="top">
-<section class="hero" aria-labelledby="hero-title">
+<main>
+<section id="top" class="hero" aria-labelledby="hero-title">
   <svg class="lines" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
     <defs><marker id="arrhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#082F3A" fill-opacity=".55"/></marker></defs>
     <path d="M -20 612 C 60 632, 130 655, 180 675 S 320 760, 380 830 S 430 900, 445 930"/>
